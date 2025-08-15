@@ -1,0 +1,15 @@
+class Matrix:
+    def __init__(self, matrix_string):
+        self.matrix_string = matrix_string.split("\n")
+
+    def row(self, index):
+        return list(map(int, self.matrix_string[index-1].split(" ")))
+
+    def column(self, index):
+        tableau = []
+        for i in range(len(self.matrix_string)):
+            tableau.append(list(map(int, self.matrix_string[i].split(" "))))
+        result = []
+        for j in range(len(tableau)):
+            result.append(tableau[j][index-1])
+        return result
